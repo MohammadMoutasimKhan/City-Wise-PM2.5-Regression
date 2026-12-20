@@ -1,0 +1,14 @@
+Variable,Coefficient(Beta),Std_Error,T_Value,P_Value,Significance,CI_Lower,CI_Upper
+(Constant/Intercept),58.0612,0.7252,80.062,< 0.0001,✅ Highly Sig.,56.639,59.484
+Temp_C,-12.867,1.3206,-9.743,< 0.0001,✅ Highly Sig.,-15.458,-10.276
+RH_mean_pct,-8.0308,1.087,-7.388,< 0.0001,✅ Highly Sig.,-10.163,-5.898
+PCA_CO_NO2,5.934,1.1987,4.95,< 0.0001,✅ Highly Sig.,3.582,8.286
+PBLH_max_m,-4.8304,1.0241,-4.717,< 0.0001,✅ Highly Sig.,-6.84,-2.821
+Wind_Speed_ms,-4.2872,1.0154,-4.222,< 0.0001,✅ Highly Sig.,-6.279,-2.295
+S5P_AAI,-3.6395,1.1974,-3.04,0.0024,✅ Highly Sig.,-5.989,-1.29
+Shrubland_1000m,-4.4367,1.9568,-2.267,0.0235,✅ Highly Sig.,-8.276,-0.598
+S5P_CH4,2.2026,1.1115,1.982,0.0477,✅ Highly Sig.,0.022,4.383
+Cropland_5000m,2.0509,1.7099,1.199,0.2306,❌ Insignificant,-1.304,5.405
+Trees_50m,0.8057,0.7983,1.009,0.3130,❌ Insignificant,-0.76,2.372
+Bare_Soil_5000m,1.4168,1.7129,0.827,0.4083,❌ Insignificant,-1.944,4.777
+Built_Up_850m,1.1464,2.1697,0.528,0.5973,❌ Insignificant,-3.11,5.403

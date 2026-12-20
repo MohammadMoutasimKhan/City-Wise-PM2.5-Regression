@@ -1,0 +1,16 @@
+City,PM25_Regime_Test20%,N_Days,Share_%,Actual_Mean,Test_Linear_RMSE,Test_LogLink_RMSE,Test_Linear_MAE,Test_LogLink_MAE,Test_Linear_Bias,Test_LogLink_Bias,Test_Linear_NegPreds,Winner_RMSE
+Lahore,1_Low (<35),12,0.9,27.8,79.8,80.89,75.88,77.39,75.88,77.39,0,Linear OLS
+Lahore,2_Moderate (35-75),233,18.0,59.03,43.95,43.42,35.11,35.64,30.63,34.7,0,Log-Link GLM
+Lahore,3_High (75-150),455,35.1,111.86,43.58,40.28,32.79,28.26,26.2,20.48,0,Log-Link GLM
+Lahore,4_Severe (>150),597,46.0,206.98,62.99,69.98,46.68,53.8,-29.64,-38.61,0,Linear OLS
+Peshawar,1_Low (<35),6,2.9,28.78,51.62,26.25,42.55,19.76,42.55,17.56,0,Log-Link GLM
+Peshawar,2_Moderate (35-75),56,26.7,63.1,50.71,34.69,40.39,27.25,33.11,23.45,1,Log-Link GLM
+Peshawar,3_High (75-150),109,51.9,105.96,44.26,45.49,33.83,33.83,20.12,15.11,2,Linear OLS
+Peshawar,4_Severe (>150),39,18.6,200.09,43.73,55.78,36.02,43.86,-21.85,-9.15,0,Linear OLS
+Karachi,1_Low (<35),54,23.6,23.88,14.68,15.0,11.99,12.93,10.94,12.45,0,Linear OLS
+Karachi,2_Moderate (35-75),131,57.2,51.68,11.0,9.39,8.78,7.49,-2.49,-2.44,0,Log-Link GLM
+Karachi,3_High (75-150),42,18.3,90.87,25.08,29.25,21.43,26.06,-20.07,-25.82,0,Linear OLS
+Karachi,4_Severe (>150),2,0.9,153.0,54.98,62.03,53.82,61.75,-53.82,-61.75,0,Linear OLS
+Islamabad,1_Low (<35),9,10.3,28.59,24.93,19.58,22.53,17.38,21.27,17.38,0,Log-Link GLM
+Islamabad,2_Moderate (35-75),59,67.8,50.51,19.54,16.05,15.58,12.94,11.95,7.98,0,Log-Link GLM
+Islamabad,3_High (75-150),19,21.8,107.62,19.25,24.02,16.4,21.0,-4.42,-1.87,0,Linear OLS

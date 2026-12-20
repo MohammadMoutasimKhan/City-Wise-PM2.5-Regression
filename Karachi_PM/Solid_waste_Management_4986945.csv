@@ -1,0 +1,2 @@
+date_PST,datetime_from_PST,datetime_from_UTC,pm25_avg_ugm3,pm25_min,pm25_max,pm25_median,pm25_sd,coverage_pct,obs_count,expected_count,has_flags,location_id,pm25_sensor_id,station_name
+2025-07-07,2025-07-07T00:00:00+05:00,2025-07-06T19:00:00Z,30.6,27.14912509918213,32.85730056762695,31.93554178873698,3.064383873664905,13.0,3,24,False,4986945,13534804,Solid waste Management

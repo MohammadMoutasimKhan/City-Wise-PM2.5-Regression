@@ -1,0 +1,11 @@
+location_id,station_name,pm25_sensor_id,days_saved,file
+8634,US Diplomatic Post: Islamabad,25066,63,US_Diplomatic_Post_Islamabad_8634.csv
+233470,Islamabad,1343270,389,Islamabad_233470.csv
+4515644,"F-7, Islamabad",13137731,288,"F-7,_Islamabad_4515644.csv"
+4568424,E11/4 Sector Islamabad,13192751,550,E11_4_Sector_Islamabad_4568424.csv
+4608422,Park Road F-8/1 Sector Islamabad,13229202,420,Park_Road_F-8_1_Sector_Islamabad_4608422.csv
+6135304,"Street 8, Sector F-7/3, Islamabad",14671479,378,"Street_8,_Sector_F-7_3,_Islamabad_6135304.csv"
+6135327,"Mughal Village, Islamabad (Zone 5)",14671502,99,"Mughal_Village,_Islamabad_(Zone_5)_6135327.csv"
+6135332,Islamabad H11 A,14671507,306,Islamabad_H11_A_6135332.csv
+6135335,"Street # 1, F-6/3",14671510,339,"Street_#_1,_F-6_3_6135335.csv"
+6135338,"F7-2, Street 20",14671513,131,"F7-2,_Street_20_6135338.csv"

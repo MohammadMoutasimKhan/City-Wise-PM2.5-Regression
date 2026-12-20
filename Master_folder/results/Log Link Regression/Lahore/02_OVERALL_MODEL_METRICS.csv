@@ -1,0 +1,17 @@
+Metric,Value
+Total Sample Size (N),4982
+Train Sample Size (80%),3685
+Test Sample Size (20%),1297
+Train Date Range,2025-06-01 to 2026-09-29
+Test Date Range,2026-09-30 to 2026-11-30
+Train Multiple R,0.786
+Train Pseudo R-Squared (80%),61.78%
+Train Adjusted Pseudo R-Squared,61.66%
+Train RMSE,55.49
+Train MAE,41.57
+Test R-Squared (20% Chronological),37.53%
+Test RMSE,56.77
+Test MAE,41.8
+Baseline Test RMSE (Train Mean),73.42
+Baseline Test MAE (Train Mean),57.23
+Model P-Value (Prob > LLR),< 0.0001

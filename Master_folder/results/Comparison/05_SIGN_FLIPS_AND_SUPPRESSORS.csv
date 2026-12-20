@@ -1,0 +1,31 @@
+City,Variable,Discovery_Type,Linear_Univar_R,Linear_Multiv_Beta,Linear_P,LogLink_Univar_R,LogLink_Multiv_Beta,LogLink_P,Note
+Lahore,PCA_CO_NO2,Model Sign Flip (Linear vs Log-Link),0.572,6.69,< 0.0001,0.507,-0.0003,0.9763,Linear and Log-Link disagree on effect direction (80% Train)
+Lahore,PCA_CO_NO2,Simpson's Paradox / Reversal (Log-Link),0.572,6.69,< 0.0001,0.507,-0.0003,0.9763,Direction reverses after controlling for other city drivers (80% Train)
+Lahore,PCA_CO_NO2,Significance Disagreement (Linear vs Log-Link),0.572,6.69,< 0.0001,0.507,-0.0003,0.9763,"Sig in Linear only (p<0.05, 80% Train)"
+Lahore,S5P_AAI,Simpson's Paradox / Reversal (Both),-0.203,4.481,< 0.0001,-0.191,0.011,0.1517,Direction reverses after controlling for other city drivers (80% Train)
+Lahore,S5P_AAI,Significance Disagreement (Linear vs Log-Link),-0.203,4.481,< 0.0001,-0.191,0.011,0.1517,"Sig in Linear only (p<0.05, 80% Train)"
+Lahore,Shrubland_1000m,Hidden / Masked Driver (Univar NS -> Multiv Sig),-0.0,-4.094,< 0.0001,-0.0,-0.0374,< 0.0001,"Appeared insignificant alone, became significant in full model (80% Train)"
+Lahore,RH_mean_pct,Simpson's Paradox / Reversal (Both),0.506,-22.636,< 0.0001,0.489,-0.165,< 0.0001,Direction reverses after controlling for other city drivers (80% Train)
+Peshawar,Bare_Soil_5000m,Simpson's Paradox / Reversal (Both),-0.173,1.81,0.7947,-0.204,0.0871,0.0534,Direction reverses after controlling for other city drivers (80% Train)
+Peshawar,S5P_AAI,Hidden / Masked Driver (Univar NS -> Multiv Sig),0.038,17.14,< 0.0001,0.036,0.1317,< 0.0001,"Appeared insignificant alone, became significant in full model (80% Train)"
+Peshawar,Shrubland_1000m,Model Sign Flip (Linear vs Log-Link),-0.162,9.867,0.0655,-0.236,-0.1918,0.0008,Linear and Log-Link disagree on effect direction (80% Train)
+Peshawar,Shrubland_1000m,Simpson's Paradox / Reversal (Linear),-0.162,9.867,0.0655,-0.236,-0.1918,0.0008,Direction reverses after controlling for other city drivers (80% Train)
+Peshawar,Shrubland_1000m,Significance Disagreement (Linear vs Log-Link),-0.162,9.867,0.0655,-0.236,-0.1918,0.0008,"Sig in Log-Link only (p<0.05, 80% Train)"
+Peshawar,Trees_50m,Significance Disagreement (Linear vs Log-Link),0.014,3.943,0.2323,0.013,0.0516,0.0093,"Sig in Log-Link only (p<0.05, 80% Train)"
+Peshawar,Trees_50m,Hidden / Masked Driver (Univar NS -> Multiv Sig),0.014,3.943,0.2323,0.013,0.0516,0.0093,"Appeared insignificant alone, became significant in full model (80% Train)"
+Peshawar,RH_mean_pct,Simpson's Paradox / Reversal (Both),0.101,-4.518,0.1124,0.091,-0.0157,0.3836,Direction reverses after controlling for other city drivers (80% Train)
+Karachi,S5P_CH4,Significance Disagreement (Linear vs Log-Link),0.466,2.203,0.0477,0.43,0.0304,0.0910,"Sig in Linear only (p<0.05, 80% Train)"
+Karachi,Cropland_5000m,Simpson's Paradox / Reversal (Both),-0.071,2.051,0.2306,-0.072,0.045,0.1235,Direction reverses after controlling for other city drivers (80% Train)
+Karachi,Bare_Soil_5000m,Simpson's Paradox / Reversal (Both),-0.06,1.417,0.4083,-0.059,0.0088,0.7479,Direction reverses after controlling for other city drivers (80% Train)
+Karachi,Trees_50m,Simpson's Paradox / Reversal (Log-Link),-0.002,0.806,0.3130,-0.002,0.0299,0.0410,Direction reverses after controlling for other city drivers (80% Train)
+Karachi,Trees_50m,Significance Disagreement (Linear vs Log-Link),-0.002,0.806,0.3130,-0.002,0.0299,0.0410,"Sig in Log-Link only (p<0.05, 80% Train)"
+Karachi,Trees_50m,Hidden / Masked Driver (Univar NS -> Multiv Sig),-0.002,0.806,0.3130,-0.002,0.0299,0.0410,"Appeared insignificant alone, became significant in full model (80% Train)"
+Karachi,PBLH_max_m,Simpson's Paradox / Reversal (Both),0.191,-4.83,< 0.0001,0.172,-0.049,0.0041,Direction reverses after controlling for other city drivers (80% Train)
+Islamabad,S5P_CH4,Significance Disagreement (Linear vs Log-Link),0.521,5.254,0.0265,0.502,0.0425,0.1392,"Sig in Linear only (p<0.05, 80% Train)"
+Islamabad,Built_Up_850m,Simpson's Paradox / Reversal (Both),-0.127,1.86,0.6097,-0.129,0.0508,0.1941,Direction reverses after controlling for other city drivers (80% Train)
+Islamabad,Bare_Soil_5000m,Significance Disagreement (Linear vs Log-Link),0.142,9.2,0.0562,0.154,0.1223,0.0169,"Sig in Log-Link only (p<0.05, 80% Train)"
+Islamabad,S5P_AAI,Hidden / Masked Driver (Univar NS -> Multiv Sig),0.051,10.547,< 0.0001,0.048,0.1198,< 0.0001,"Appeared insignificant alone, became significant in full model (80% Train)"
+Islamabad,Shrubland_1000m,Significance Disagreement (Linear vs Log-Link),-0.187,-5.043,0.0129,-0.184,-0.0388,0.1187,"Sig in Linear only (p<0.05, 80% Train)"
+Islamabad,Trees_50m,Simpson's Paradox / Reversal (Both),0.015,-10.561,< 0.0001,0.015,-0.1324,< 0.0001,Direction reverses after controlling for other city drivers (80% Train)
+Islamabad,Trees_50m,Hidden / Masked Driver (Univar NS -> Multiv Sig),0.015,-10.561,< 0.0001,0.015,-0.1324,< 0.0001,"Appeared insignificant alone, became significant in full model (80% Train)"
+Islamabad,RH_mean_pct,Simpson's Paradox / Reversal (Both),0.188,-2.038,0.2323,0.174,-0.0059,0.8235,Direction reverses after controlling for other city drivers (80% Train)

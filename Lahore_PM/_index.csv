@@ -1,0 +1,71 @@
+location_id,station_name,pm25_sensor_id,days_saved,file
+8664,US Diplomatic Post: Lahore,25135,63,US_Diplomatic_Post_Lahore.csv
+1894641,Lahore,7466365,608,Lahore.csv
+4515157,"Barki, Lahore",13137726,478,"Barki,_Lahore.csv"
+4527035,Civil Secretariat,13153587,408,Civil_Secretariat.csv
+4527173,Learning Alliance Intl. DHA,13154528,540,Learning_Alliance_Intl._DHA.csv
+4527306,FOOT & MOUTH DISEASE RESEARCH CENTRE,13155469,530,FOOT_&_MOUTH_DISEASE_RESEARCH_CENTRE.csv
+4527402,"HBFC Society, DHA Phase 5 (Hussainy House)",13156083,523,"HBFC_Society,_DHA_Phase_5_(Hussainy_House).csv"
+4535267,Gajju Matta (Kahna),13163333,227,Gajju_Matta_(Kahna).csv
+4554729,Sandha Road,13182280,485,Sandha_Road.csv
+4555745,Ravi Road,13183459,438,Ravi_Road.csv
+4557686,Shalimar Town,13184347,324,Shalimar_Town.csv
+4565933,"IEEE, Punjab University, LHR",13190998,504,"IEEE,_Punjab_University,_LHR.csv"
+4566427,Johar Town,13191315,219,Johar_Town.csv
+4568423,Model Town,13192746,546,Model_Town.csv
+4605119,College Road,13223107,480,College_Road.csv
+4608421,"Assistant Commissioner Office, Allama Iqbal",13229197,31,"Assistant_Commissioner_Office,_Allama_Iqbal.csv"
+4609261,"Pajian, Raiwind",13230342,281,"Pajian,_Raiwind.csv"
+4609353,Kahna Hospital,13230942,490,Kahna_Hospital.csv
+4618814,Gulberg III,13238783,537,Gulberg_III.csv
+4698865,Cantonment,13300980,436,Cantonment.csv
+4699919,Pak Arab,14152835,354,Pak_Arab.csv
+4757305,Forman Christian College & Chartered University,13341452,502,Forman_Christian_College_&_Chartered_University.csv
+5371017,Thokar Niaz Baig,13817570,390,Thokar_Niaz_Baig.csv
+6093552,Test Device,14363855,2,Test_Device.csv
+6125629,"ARC, Lahore",14599816,335,"ARC,_Lahore.csv"
+6135289,Bedian Thethar Rd LHE,14671464,279,Bedian_Thethar_Rd_LHE.csv
+6135293,"B Block, Phase 5, DHA",14671468,303,"B_Block,_Phase_5,_DHA.csv"
+6135295,Pakistan Engineering Services (Pvt) Ltd.,14671470,378,Pakistan_Engineering_Services_(Pvt)_Ltd..csv
+6135299,Yani Home,14671474,370,Yani_Home.csv
+6135301,Grand Charter School,14671476,243,Grand_Charter_School.csv
+6135306,Askari 10,14671481,377,Askari_10.csv
+6135309,Scarsdale International School,14671484,358,Scarsdale_International_School.csv
+6135313,Ghazi Road Interchange,14671488,357,Ghazi_Road_Interchange.csv
+6135316,FF Pakistan,14671491,25,FF_Pakistan.csv
+6135318,WWF-PAKISTAN,14671493,189,WWF-PAKISTAN.csv
+6135319,Revenue Employees Coop Housing Society,14671494,377,Revenue_Employees_Coop_Housing_Society.csv
+6135320,Model Town A LHE,14671495,278,Model_Town_A_LHE.csv
+6135323,Gurumangat Rd B LHE,14671498,275,Gurumangat_Rd_B_LHE.csv
+6135324,Shadman Market B LHE,14671499,300,Shadman_Market_B_LHE.csv
+6135326,Ferozepur Rd A LHE,14671501,279,Ferozepur_Rd_A_LHE.csv
+6135328,Honda Gateway,14671503,367,Honda_Gateway.csv
+6135329,LAS Lahore,14671504,371,LAS_Lahore.csv
+6135330,University of Central Punjab,14671505,376,University_of_Central_Punjab.csv
+6135333,Trinity School Lahore,14671508,174,Trinity_School_Lahore.csv
+6135336,Syed Maratib Ali Road,14671511,355,Syed_Maratib_Ali_Road.csv
+6135340,Tufail Road near Rahat Bakery,14671515,306,Tufail_Road_near_Rahat_Bakery.csv
+6135343,Powerzone head office,14671518,154,Powerzone_head_office.csv
+6135344,Kickstart MM Alam,14671519,202,Kickstart_MM_Alam.csv
+6135348,HC - Askari 10,14671523,356,HC_-_Askari_10.csv
+6135349,Diamond Paint industries PVT LTD.,14671524,378,Diamond_Paint_industries_PVT_LTD..csv
+6135350,NPPMCL,14671525,327,NPPMCL.csv
+6135351,Hiking & Mountaineering Club GCU Lahore,14671526,373,Hiking_&_Mountaineering_Club_GCU_Lahore.csv
+6135353,The University of Lahore,14671528,263,The_University_of_Lahore.csv
+6135356,W.R,14671531,204,W.R.csv
+6135357,VTS,14671532,375,VTS.csv
+6135360,Allama Iqbal Town B LHE,14671535,295,Allama_Iqbal_Town_B_LHE.csv
+6135364,CERP Office,14671539,249,CERP_Office.csv
+6135366,Phase8-DHA,14671541,226,Phase8-DHA.csv
+6135368,FF Pakistan - 1,14671543,282,FF_Pakistan_-_1.csv
+6135370,Burki Rd B LHE,14671545,31,Burki_Rd_B_LHE.csv
+6135373,Climate Finance Pakistan (PakAirQuality),14671548,22,Climate_Finance_Pakistan_(PakAirQuality).csv
+6135374,"Near Ada Plot, Raiwind Road",14671549,378,"Near_Ada_Plot,_Raiwind_Road.csv"
+6135377,Johar Town B LHE,14671552,287,Johar_Town_B_LHE.csv
+6135421,Model Town B LHE,14677802,246,Model_Town_B_LHE.csv
+6135457,GENERATION Pvt ltd,14675087,317,GENERATION_Pvt_ltd.csv
+6135458,Valancia Town Lahore,14723649,150,Valancia_Town_Lahore.csv
+6135493,Samanabad,14686631,280,Samanabad.csv
+6135496,SOS Johar Town LHR,14806380,6,SOS_Johar_Town_LHR.csv
+6135533,University of Management and Technology,14828965,115,University_of_Management_and_Technology.csv
+6236626,Bahria Town,15420347,230,Bahria_Town.csv

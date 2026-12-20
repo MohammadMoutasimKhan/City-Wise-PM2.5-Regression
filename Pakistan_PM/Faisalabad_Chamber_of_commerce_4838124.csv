@@ -1,0 +1,2 @@
+date_PST,datetime_from_PST,datetime_from_UTC,pm25_avg_ugm3,pm25_min,pm25_max,pm25_median,pm25_sd,coverage_pct,obs_count,expected_count,has_flags,location_id,pm25_sensor_id,station_name
+2025-06-23,2025-06-23T00:00:00+05:00,2025-06-22T19:00:00Z,57.1,43.83777745564779,70.50531734119762,58.92118740081787,10.884104746452401,25.0,6,24,False,4838124,13407064,Faisalabad Chamber of commerce
