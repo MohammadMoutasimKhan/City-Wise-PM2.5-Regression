@@ -1,16 +1,9 @@
 """
-Run OLS Linear Regression for each city using a chronological 80/20 train/test split
-(earlier 80% of dates for training, latest 20% of dates for testing) and save:
-  - 01_ONE_ON_ONE_CORRELATIONS.csv
-  - 02_OVERALL_MODEL_METRICS.csv
-  - 03_INDIVIDUAL_VARIABLE_WEIGHTS.csv
+Run OLS Linear Regression for each city using a chronological 80/20 train/test split.
+Reports simple, viva-ready metrics (R2, RMSE, MAE, P-Value, Betas).
 
 Output directory:
   Master_folder/results/Linear Regression/<City>/
-
-Usage:
-  python run_linear_regression_per_city.py
-  python run_linear_regression_per_city.py --city Lahore
 """
 
 import argparse
@@ -41,8 +34,8 @@ MASTER_VARS = [
     "Shrubland_1000m",  # Low-tier vegetative filter
     "Trees_50m",        # High-tier local biological filter
     "PBLH_max_m",       # Vertical Atmospheric Lid
-    "RH_mean_pct",      # Relative Humidity (Particle Swelling)
-    "Wind_Speed_ms",    # Horizontal Atmospheric Sweep
+    "RH_mean_pct",      # Relative Humidity
+    "Wind_Speed_ms",    # Wind Speed
 ]
 
 OTHER_VARS = ["S5P_CO", "S5P_NO2", "Precipitation_mm", "S5P_SO2", "S5P_HCHO"]
@@ -95,8 +88,7 @@ def run_city_linear(city: str) -> None:
     # Standardize strictly using Training mean & std (no leakage)
     valid_vars = []
     for col in all_vars:
-        mu = train_df[col].mean()
-        sd = train_df[col].std()
+        mu, sd = train_df[col].mean(), train_df[col].std()
         if sd and not np.isnan(sd) and sd > 0:
             train_df[f"Z_{col}"] = (train_df[col] - mu) / sd
             test_df[f"Z_{col}"] = (test_df[col] - mu) / sd
@@ -108,29 +100,25 @@ def run_city_linear(city: str) -> None:
     out_dir = os.path.join(RESULTS_DIR, city)
     os.makedirs(out_dir, exist_ok=True)
 
-    # 1. One-on-one OLS correlations (fitted on 80% Train)
+    # 1. One-on-one OLS R2 (fitted on 80% Train)
     one_v_one = []
     for var in valid_vars:
         z_var = f"Z_{var}"
         mod = smf.ols(f"{TARGET} ~ {z_var}", data=train_df).fit()
-        preds_tr = mod.predict(train_df)
-        r = np.corrcoef(train_df[TARGET], preds_tr)[0, 1]
-
-        signed_r = r * np.sign(mod.params[z_var])
+        _, _, r2_1v1 = eval_metrics(train_df[TARGET], mod.predict(train_df))
         p_val = float(mod.pvalues[z_var])
-        status = "✅ Highly Significant" if p_val < 0.05 else ("⚠️ Marginally Significant" if p_val < 0.10 else "❌ Insignificant")
+        status = "✅ Significant" if p_val < 0.05 else "❌ Insignificant"
         p_str = "< 0.0001" if p_val < 0.0001 else f"{p_val:.4f}"
 
         one_v_one.append({
             "Variable": var,
-            "Train_Pearson_R_(Direction)": round(signed_r, 3),
-            "Train_R_Squared_%": f"{round((r ** 2) * 100, 2)}%",
+            "Train_R2_%": f"{round(r2_1v1 * 100, 2)}%",
             "P_Value": p_str,
             "Statistical_Status": status,
-            "_abs": abs(signed_r),
+            "_sort": r2_1v1,
         })
 
-    pd.DataFrame(one_v_one).sort_values(by="_abs", ascending=False).drop(columns=["_abs"]).to_csv(
+    pd.DataFrame(one_v_one).sort_values(by="_sort", ascending=False).drop(columns=["_sort"]).to_csv(
         os.path.join(out_dir, "01_ONE_ON_ONE_CORRELATIONS.csv"), index=False
     )
 
@@ -139,46 +127,38 @@ def run_city_linear(city: str) -> None:
     f_str = f"{TARGET} ~ {' + '.join(['Z_' + v for v in active_master])}"
     mod_master = smf.ols(f_str, data=train_df).fit()
 
-    r2_train = float(mod_master.rsquared)
-    adj_r2_train = float(mod_master.rsquared_adj)
-    n_train = len(train_df)
-    n_test = len(test_df)
-    p_val_model = float(mod_master.f_pvalue)
-
     y_tr, y_te = train_df[TARGET].values, test_df[TARGET].values
-    tr_rmse, tr_mae, _ = eval_metrics(y_tr, mod_master.predict(train_df))
+    tr_rmse, tr_mae, tr_r2 = eval_metrics(y_tr, mod_master.predict(train_df))
     te_rmse, te_mae, te_r2 = eval_metrics(y_te, mod_master.predict(test_df))
     base_rmse, base_mae, _ = eval_metrics(y_te, np.full_like(y_te, np.mean(y_tr)))
+    p_val_model = float(mod_master.f_pvalue)
 
     pd.DataFrame([
         {"Metric": "Total Sample Size (N)", "Value": len(df_clean)},
-        {"Metric": "Train Sample Size (80%)", "Value": n_train},
-        {"Metric": "Test Sample Size (20%)", "Value": n_test},
+        {"Metric": "Train Sample Size (80%)", "Value": len(train_df)},
+        {"Metric": "Test Sample Size (20%)", "Value": len(test_df)},
         {"Metric": "Train Date Range", "Value": f"{train_df['date'].min()} to {train_df['date'].max()}"},
         {"Metric": "Test Date Range", "Value": f"{test_df['date'].min()} to {test_df['date'].max()}"},
-        {"Metric": "Train Multiple R", "Value": round(np.sqrt(max(r2_train, 0)), 3)},
-        {"Metric": "Train R-Squared (80%)", "Value": f"{round(r2_train * 100, 2)}%"},
-        {"Metric": "Train Adjusted R-Squared", "Value": f"{round(adj_r2_train * 100, 2)}%"},
+        {"Metric": "Train R2 (80%)", "Value": f"{round(tr_r2 * 100, 2)}%"},
         {"Metric": "Train RMSE", "Value": round(tr_rmse, 2)},
         {"Metric": "Train MAE", "Value": round(tr_mae, 2)},
-        {"Metric": "Test R-Squared (20% Chronological)", "Value": f"{round(te_r2 * 100, 2)}%"},
+        {"Metric": "Test R2 (20% Chronological)", "Value": f"{round(te_r2 * 100, 2)}%"},
         {"Metric": "Test RMSE", "Value": round(te_rmse, 2)},
         {"Metric": "Test MAE", "Value": round(te_mae, 2)},
         {"Metric": "Baseline Test RMSE (Train Mean)", "Value": round(base_rmse, 2)},
         {"Metric": "Baseline Test MAE (Train Mean)", "Value": round(base_mae, 2)},
         {"Metric": "F-Statistic", "Value": round(float(mod_master.fvalue), 3)},
-        {"Metric": "Model P-Value (Prob > F)", "Value": "< 0.0001" if p_val_model < 0.0001 else p_val_model},
+        {"Metric": "Model P-Value", "Value": "< 0.0001" if p_val_model < 0.0001 else f"{p_val_model:.4f}"},
     ]).to_csv(os.path.join(out_dir, "02_OVERALL_MODEL_METRICS.csv"), index=False)
 
-    # 3. Individual variable weights (from 80% Training model)
+    # 3. Individual variable weights
     conf_int = mod_master.conf_int()
     res_list = []
     for var in mod_master.params.index:
         name = var.replace("Z_", "") if var != "Intercept" else "(Constant/Intercept)"
         p_val = float(mod_master.pvalues[var])
-        sig = "✅ Highly Sig." if p_val < 0.05 else ("⚠️ Marginally Sig." if p_val < 0.10 else "❌ Insignificant")
+        sig = "✅ Sig." if p_val < 0.05 else "❌ Not Sig."
         p_str = "< 0.0001" if p_val < 0.0001 else f"{p_val:.4f}"
-
         beta_rounded = round(float(mod_master.params[var]), 4)
         se_rounded = round(float(mod_master.bse[var]), 4)
         t_rounded = round(beta_rounded / se_rounded, 3) if se_rounded != 0 else 0.0
@@ -200,8 +180,8 @@ def run_city_linear(city: str) -> None:
     )
 
     print(
-        f"[Linear OLS]   {city:<10} | Train={n_train:<4} Test={n_test:<4} | "
-        f"Train_R2={round(r2_train * 100, 2)}% | Test_R2={round(te_r2 * 100, 2)}% (RMSE {round(te_rmse, 2)} vs Base {round(base_rmse, 2)})"
+        f"[Linear OLS]   {city:<10} | Train={len(train_df):<4} Test={len(test_df):<4} | "
+        f"Train_R2={round(tr_r2 * 100, 2)}% | Test_R2={round(te_r2 * 100, 2)}% | Test_RMSE={round(te_rmse, 2)}"
     )
 
 
@@ -210,8 +190,7 @@ def main():
     parser.add_argument("--city", choices=CITIES, help="Optional: run only one city")
     args = parser.parse_args()
 
-    target_cities = [args.city] if args.city else CITIES
-    for city in target_cities:
+    for city in ([args.city] if args.city else CITIES):
         run_city_linear(city)
 
 

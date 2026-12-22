@@ -1,2 +1,0 @@
-date_PST,datetime_from_PST,datetime_from_UTC,pm25_avg_ugm3,pm25_min,pm25_max,pm25_median,pm25_sd,coverage_pct,obs_count,expected_count,has_flags,location_id,pm25_sensor_id,station_name
-2025-06-16,2025-06-16T00:00:00+05:00,2025-06-15T19:00:00Z,44.4,44.392599487304686,44.392599487304686,44.392599487304686,,4.0,1,24,False,4757794,13341736,"""Multan Industrial EState"

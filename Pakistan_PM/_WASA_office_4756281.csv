@@ -1,2 +1,0 @@
-date_PST,datetime_from_PST,datetime_from_UTC,pm25_avg_ugm3,pm25_min,pm25_max,pm25_median,pm25_sd,coverage_pct,obs_count,expected_count,has_flags,location_id,pm25_sensor_id,station_name
-2025-06-16,2025-06-16T00:00:00+05:00,2025-06-15T19:00:00Z,53.5,40.83570798238119,66.085999806722,53.46085389455159,17.854652575930626,8.0,2,24,False,4756281,13340552,"""WASA office"

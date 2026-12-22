@@ -1,18 +1,18 @@
-Variable,Train_Pearson_R_(Direction),Train_R_Squared_%,P_Value,Statistical_Status
-Temp_C,-0.71,50.37%,< 0.0001,✅ Highly Significant
-Wind_Speed_ms,-0.611,37.36%,< 0.0001,✅ Highly Significant
-PBLH_max_m,-0.582,33.84%,< 0.0001,✅ Highly Significant
-PCA_CO_NO2,0.572,32.68%,< 0.0001,✅ Highly Significant
-S5P_CH4,0.567,32.13%,< 0.0001,✅ Highly Significant
-S5P_CO,0.53,28.08%,< 0.0001,✅ Highly Significant
-RH_mean_pct,0.506,25.56%,< 0.0001,✅ Highly Significant
-S5P_NO2,0.494,24.42%,< 0.0001,✅ Highly Significant
-S5P_AAI,-0.203,4.13%,< 0.0001,✅ Highly Significant
-Precipitation_mm,-0.2,4.0%,< 0.0001,✅ Highly Significant
-S5P_SO2,0.114,1.29%,< 0.0001,✅ Highly Significant
-Cropland_5000m,0.04,0.16%,0.0163,✅ Highly Significant
-Trees_50m,-0.034,0.11%,0.0409,✅ Highly Significant
-Built_Up_850m,-0.032,0.1%,0.0554,⚠️ Marginally Significant
-Bare_Soil_5000m,0.027,0.07%,0.0978,⚠️ Marginally Significant
-S5P_HCHO,0.012,0.01%,0.4583,❌ Insignificant
-Shrubland_1000m,-0.0,0.0%,0.9990,❌ Insignificant
+Variable,Train_R2_%,P_Value,Statistical_Status
+Temp_C,50.37%,< 0.0001,✅ Significant
+Wind_Speed_ms,37.36%,< 0.0001,✅ Significant
+PBLH_max_m,33.84%,< 0.0001,✅ Significant
+PCA_CO_NO2,32.68%,< 0.0001,✅ Significant
+S5P_CH4,32.13%,< 0.0001,✅ Significant
+S5P_CO,28.08%,< 0.0001,✅ Significant
+RH_mean_pct,25.56%,< 0.0001,✅ Significant
+S5P_NO2,24.42%,< 0.0001,✅ Significant
+S5P_AAI,4.13%,< 0.0001,✅ Significant
+Precipitation_mm,4.0%,< 0.0001,✅ Significant
+S5P_SO2,1.29%,< 0.0001,✅ Significant
+Cropland_5000m,0.16%,0.0163,✅ Significant
+Trees_50m,0.11%,0.0409,✅ Significant
+Built_Up_850m,0.1%,0.0554,❌ Insignificant
+Bare_Soil_5000m,0.07%,0.0978,❌ Insignificant
+S5P_HCHO,0.01%,0.4583,❌ Insignificant
+Shrubland_1000m,0.0%,0.9990,❌ Insignificant

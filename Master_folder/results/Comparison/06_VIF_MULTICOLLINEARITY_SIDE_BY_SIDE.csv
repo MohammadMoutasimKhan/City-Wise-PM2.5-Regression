@@ -1,13 +1,13 @@
-Variable,Islamabad,Karachi,Lahore,Peshawar,Max_VIF,Any_High_gt10
-PCA_CO_NO2,3.94,2.73,3.2,2.63,3.94,No
-S5P_CH4,3.33,2.35,3.19,2.35,3.33,No
-Built_Up_850m,7.97,8.94,2.02,11.67,11.67,YES
-Cropland_5000m,7.57,5.56,1.98,17.12,17.12,YES
-Bare_Soil_5000m,13.82,5.58,1.18,11.75,13.82,YES
-S5P_AAI,1.35,2.72,1.43,1.68,2.72,No
-Temp_C,3.52,3.31,3.85,4.11,4.11,No
-Shrubland_1000m,2.44,7.28,1.23,6.95,7.28,No
-Trees_50m,2.44,1.21,1.2,2.64,2.64,No
-PBLH_max_m,3.26,1.99,4.62,4.45,4.62,No
-RH_mean_pct,1.74,2.25,4.53,1.96,4.53,No
-Wind_Speed_ms,2.03,1.96,1.97,2.06,2.06,No
+Variable       , Islamabad, Karachi, Lahore, Peshawar, Max_VIF, Any_High_gt10
+PCA_CO_NO2     ,      3.94,    2.73,   3.2 ,     2.63,    3.94, No
+S5P_CH4        ,      3.33,    2.35,   3.19,     2.35,    3.33, No
+Built_Up_850m  ,      7.97,    8.94,   2.02,    11.67,   11.67, YES
+Cropland_5000m ,      7.57,    5.56,   1.98,    17.12,   17.12, YES
+Bare_Soil_5000m,     13.82,    5.58,   1.18,    11.75,   13.82, YES
+S5P_AAI        ,      1.35,    2.72,   1.43,     1.68,    2.72, No
+Temp_C         ,      3.52,    3.31,   3.85,     4.11,    4.11, No
+Shrubland_1000m,      2.44,    7.28,   1.23,     6.95,    7.28, No
+Trees_50m      ,      2.44,    1.21,   1.2 ,     2.64,    2.64, No
+PBLH_max_m     ,      3.26,    1.99,   4.62,     4.45,    4.62, No
+RH_mean_pct    ,      1.74,    2.25,   4.53,     1.96,    4.53, No
+Wind_Speed_ms  ,      2.03,    1.96,   1.97,     2.06,    2.06, No

@@ -1,2 +1,0 @@
-date_PST,datetime_from_PST,datetime_from_UTC,pm25_avg_ugm3,pm25_min,pm25_max,pm25_median,pm25_sd,coverage_pct,obs_count,expected_count,has_flags,location_id,pm25_sensor_id,station_name
-2025-06-23,2025-06-23T00:00:00+05:00,2025-06-22T19:00:00Z,44.4,44.415000915527344,44.415000915527344,44.415000915527344,,4.0,1,24,False,4834608,13404616,GC Women University

@@ -1,16 +1,9 @@
 """
-Run Gaussian Log-Link GLM for each city using a chronological 80/20 train/test split
-(earlier 80% of dates for training, latest 20% of dates for testing) and save:
-  - 01_ONE_ON_ONE_CORRELATIONS.csv
-  - 02_OVERALL_MODEL_METRICS.csv
-  - 03_INDIVIDUAL_VARIABLE_WEIGHTS.csv
+Run Gaussian Log-Link GLM for each city using a chronological 80/20 train/test split.
+Reports simple, viva-ready metrics (R2, RMSE, MAE, P-Value, Betas).
 
 Output directory:
   Master_folder/results/Log Link Regression/<City>/
-
-Usage:
-  python run_glm_loglink_per_city.py
-  python run_glm_loglink_per_city.py --city Lahore
 """
 
 import argparse
@@ -43,8 +36,8 @@ MASTER_VARS = [
     "Shrubland_1000m",  # Low-tier vegetative filter
     "Trees_50m",        # High-tier local biological filter
     "PBLH_max_m",       # Vertical Atmospheric Lid
-    "RH_mean_pct",      # Relative Humidity (Particle Swelling)
-    "Wind_Speed_ms",    # Horizontal Atmospheric Sweep
+    "RH_mean_pct",      # Relative Humidity
+    "Wind_Speed_ms",    # Wind Speed
 ]
 
 OTHER_VARS = ["S5P_CO", "S5P_NO2", "Precipitation_mm", "S5P_SO2", "S5P_HCHO"]
@@ -97,8 +90,7 @@ def run_city_glm(city: str) -> None:
     # Standardize strictly using Training mean & std (no leakage)
     valid_vars = []
     for col in all_vars:
-        mu = train_df[col].mean()
-        sd = train_df[col].std()
+        mu, sd = train_df[col].mean(), train_df[col].std()
         if sd and not np.isnan(sd) and sd > 0:
             train_df[f"Z_{col}"] = (train_df[col] - mu) / sd
             test_df[f"Z_{col}"] = (test_df[col] - mu) / sd
@@ -110,7 +102,7 @@ def run_city_glm(city: str) -> None:
     out_dir = os.path.join(RESULTS_DIR, city)
     os.makedirs(out_dir, exist_ok=True)
 
-    # 1. One-on-one GLM correlations (fitted on 80% Train)
+    # 1. One-on-one GLM R2 (fitted on 80% Train)
     one_v_one = []
     for var in valid_vars:
         z_var = f"Z_{var}"
@@ -120,23 +112,20 @@ def run_city_glm(city: str) -> None:
             family=sm.families.Gaussian(link=sm.families.links.Log()),
         ).fit()
         preds_tr = mod.predict(train_df)
-        r = np.corrcoef(train_df[TARGET], preds_tr)[0, 1]
-
-        pseudo_r = r * np.sign(mod.params[z_var])
+        _, _, r2_1v1 = eval_metrics(train_df[TARGET], preds_tr)
         p_val = float(mod.pvalues[z_var])
-        status = "✅ Highly Significant" if p_val < 0.05 else ("⚠️ Marginally Significant" if p_val < 0.10 else "❌ Insignificant")
+        status = "✅ Significant" if p_val < 0.05 else "❌ Insignificant"
         p_str = "< 0.0001" if p_val < 0.0001 else f"{p_val:.4f}"
 
         one_v_one.append({
             "Variable": var,
-            "Train_Pseudo_R_(Direction)": round(pseudo_r, 3),
-            "Train_Pseudo_R_Squared_%": f"{round((r ** 2) * 100, 2)}%",
+            "Train_R2_%": f"{round(r2_1v1 * 100, 2)}%",
             "P_Value": p_str,
             "Statistical_Status": status,
-            "_abs": abs(pseudo_r),
+            "_sort": r2_1v1,
         })
 
-    pd.DataFrame(one_v_one).sort_values(by="_abs", ascending=False).drop(columns=["_abs"]).to_csv(
+    pd.DataFrame(one_v_one).sort_values(by="_sort", ascending=False).drop(columns=["_sort"]).to_csv(
         os.path.join(out_dir, "01_ONE_ON_ONE_CORRELATIONS.csv"), index=False
     )
 
@@ -149,48 +138,37 @@ def run_city_glm(city: str) -> None:
         family=sm.families.Gaussian(link=sm.families.links.Log()),
     ).fit()
 
-    null_dev = float(mod_master.null_deviance)
-    dev = float(mod_master.deviance)
-    r2_train = 1.0 - (dev / null_dev)
-    n_train = len(train_df)
-    n_test = len(test_df)
-    k = len(active_master)
-    adj_r2_train = 1.0 - ((1.0 - r2_train) * (n_train - 1) / (n_train - k - 1))
-    p_val_model = float(chi2.sf(null_dev - dev, k))
-
     y_tr, y_te = train_df[TARGET].values, test_df[TARGET].values
-    tr_rmse, tr_mae, _ = eval_metrics(y_tr, mod_master.predict(train_df))
+    tr_rmse, tr_mae, tr_r2 = eval_metrics(y_tr, mod_master.predict(train_df))
     te_rmse, te_mae, te_r2 = eval_metrics(y_te, mod_master.predict(test_df))
     base_rmse, base_mae, _ = eval_metrics(y_te, np.full_like(y_te, np.mean(y_tr)))
+    p_val_model = float(chi2.sf(float(mod_master.null_deviance) - float(mod_master.deviance), len(active_master)))
 
     pd.DataFrame([
         {"Metric": "Total Sample Size (N)", "Value": len(df_clean)},
-        {"Metric": "Train Sample Size (80%)", "Value": n_train},
-        {"Metric": "Test Sample Size (20%)", "Value": n_test},
+        {"Metric": "Train Sample Size (80%)", "Value": len(train_df)},
+        {"Metric": "Test Sample Size (20%)", "Value": len(test_df)},
         {"Metric": "Train Date Range", "Value": f"{train_df['date'].min()} to {train_df['date'].max()}"},
         {"Metric": "Test Date Range", "Value": f"{test_df['date'].min()} to {test_df['date'].max()}"},
-        {"Metric": "Train Multiple R", "Value": round(np.sqrt(max(r2_train, 0)), 3)},
-        {"Metric": "Train Pseudo R-Squared (80%)", "Value": f"{round(r2_train * 100, 2)}%"},
-        {"Metric": "Train Adjusted Pseudo R-Squared", "Value": f"{round(adj_r2_train * 100, 2)}%"},
+        {"Metric": "Train R2 (80%)", "Value": f"{round(tr_r2 * 100, 2)}%"},
         {"Metric": "Train RMSE", "Value": round(tr_rmse, 2)},
         {"Metric": "Train MAE", "Value": round(tr_mae, 2)},
-        {"Metric": "Test R-Squared (20% Chronological)", "Value": f"{round(te_r2 * 100, 2)}%"},
+        {"Metric": "Test R2 (20% Chronological)", "Value": f"{round(te_r2 * 100, 2)}%"},
         {"Metric": "Test RMSE", "Value": round(te_rmse, 2)},
         {"Metric": "Test MAE", "Value": round(te_mae, 2)},
         {"Metric": "Baseline Test RMSE (Train Mean)", "Value": round(base_rmse, 2)},
         {"Metric": "Baseline Test MAE (Train Mean)", "Value": round(base_mae, 2)},
-        {"Metric": "Model P-Value (Prob > LLR)", "Value": "< 0.0001" if p_val_model < 0.0001 else p_val_model},
+        {"Metric": "Model P-Value", "Value": "< 0.0001" if p_val_model < 0.0001 else f"{p_val_model:.4f}"},
     ]).to_csv(os.path.join(out_dir, "02_OVERALL_MODEL_METRICS.csv"), index=False)
 
-    # 3. Individual variable weights (from 80% Training model)
+    # 3. Individual variable weights
     conf_int = mod_master.conf_int()
     res_list = []
     for var in mod_master.params.index:
         name = var.replace("Z_", "") if var != "Intercept" else "(Constant/Intercept)"
         p_val = float(mod_master.pvalues[var])
-        sig = "✅ Highly Sig." if p_val < 0.05 else ("⚠️ Marginally Sig." if p_val < 0.10 else "❌ Insignificant")
+        sig = "✅ Sig." if p_val < 0.05 else "❌ Not Sig."
         p_str = "< 0.0001" if p_val < 0.0001 else f"{p_val:.4f}"
-
         beta_rounded = round(float(mod_master.params[var]), 4)
         se_rounded = round(float(mod_master.bse[var]), 4)
         z_rounded = round(beta_rounded / se_rounded, 3) if se_rounded != 0 else 0.0
@@ -212,8 +190,8 @@ def run_city_glm(city: str) -> None:
     )
 
     print(
-        f"[Log-Link GLM] {city:<10} | Train={n_train:<4} Test={n_test:<4} | "
-        f"Train_R2={round(r2_train * 100, 2)}% | Test_R2={round(te_r2 * 100, 2)}% (RMSE {round(te_rmse, 2)} vs Base {round(base_rmse, 2)})"
+        f"[Log-Link GLM] {city:<10} | Train={len(train_df):<4} Test={len(test_df):<4} | "
+        f"Train_R2={round(tr_r2 * 100, 2)}% | Test_R2={round(te_r2 * 100, 2)}% | Test_RMSE={round(te_rmse, 2)}"
     )
 
 
@@ -222,8 +200,7 @@ def main():
     parser.add_argument("--city", choices=CITIES, help="Optional: run only one city")
     args = parser.parse_args()
 
-    target_cities = [args.city] if args.city else CITIES
-    for city in target_cities:
+    for city in ([args.city] if args.city else CITIES):
         run_city_glm(city)
 
 
